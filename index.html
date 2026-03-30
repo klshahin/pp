@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>MHDTVLIV</title>
+
+  <!-- Shaka Player CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/shaka-player/4.3.5/shaka-player.compiled.js"></script>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: black;
+      overflow: hidden;
+    }
+
+    /* Fullscreen Video Container */
+    #video {
+      width: 100%;
+      height: 100%;
+      background: black;
+    }
+
+    /* Logo overlay */
+    #logo {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 120px;
+      opacity: 0.85;
+      z-index: 10;
+      pointer-events: none; /* so clicks go to player */
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Logo -->
+  <img id="logo" src="https://bsports.moviesflixter.com/1000078651-Photoroom.png" alt="MHDTVLIV
+    function initApp() {
+      shaka.polyfill.installAll();
+
+      if (!shaka.Player.isBrowserSupported()) {
+        alert('Browser not supported!');
+        return;
+      }
+
+      const video = document.getElementById('video');
+      const player = new shaka.Player(video);
+
+      // Listen for errors
+      player.addEventListener('error', onErrorEvent);
+
+      // Get URL from query string: ?url=your-m3u8-link
+      const urlParams = new URLSearchParams(window.location.search);
+      const manifestUri = urlParams.get('url');
+
+      // Load the manifest
+      player.load(manifestUri).then(() => {
+        console.log('The video has now been loaded!');
+      }).catch(onError);
+    }
+
+    function onErrorEvent(event) {
+      onError(event.detail);
+    }
+
+    function onError(error) {
+      console.error('Error code', error.code, 'object', error);
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+
+</body>
+</html>
